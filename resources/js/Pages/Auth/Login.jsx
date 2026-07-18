@@ -87,7 +87,7 @@ export default function Login({ status, canResetPassword }) {
                     {canResetPassword && (
                         <Link
                             href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className="rounded-md text-sm text-gray-600 underline hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                         >
                             Mot de passe oublié ?
                         </Link>
@@ -97,6 +97,16 @@ export default function Login({ status, canResetPassword }) {
                         Se connecter
                     </PrimaryButton>
                 </div>
+
+                <p className="mt-6 text-center text-sm text-gray-600">
+                    Pas encore de compte ?{' '}
+                    <Link
+                        href={route('register')}
+                        className="font-semibold text-orange-600 hover:text-orange-700"
+                    >
+                        Créer un compte
+                    </Link>
+                </p>
             </form>
         </GuestLayout>
     );

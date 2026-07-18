@@ -163,7 +163,7 @@ export default function UpdateProfileInformation({
                         id="bio"
                         rows={3}
                         maxLength={500}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500"
                         value={data.bio}
                         onChange={(e) => setData('bio', e.target.value)}
                         placeholder="Parlez-nous de vous…"
@@ -241,7 +241,7 @@ export default function UpdateProfileInformation({
 
                         <select
                             id="privacy_level"
-                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500"
                             value={data.privacy_level}
                             onChange={(e) =>
                                 setData('privacy_level', e.target.value)
@@ -267,7 +267,7 @@ export default function UpdateProfileInformation({
                                 href={route('verification.send')}
                                 method="post"
                                 as="button"
-                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                             >
                                 Cliquez ici pour renvoyer l'email de
                                 vérification.
