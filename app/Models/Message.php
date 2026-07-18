@@ -6,26 +6,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Message extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
+    // sender_id n'est PAS mass-assignable : toujours l'utilisateur authentifié.
     protected $fillable = [
         'conversation_id',
-        'sender_id',
         'message',
         'file_path',
         'message_type',
-        'is_deleted',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'is_deleted' => 'boolean',
-        ];
-    }
 
     public function conversation(): BelongsTo
     {

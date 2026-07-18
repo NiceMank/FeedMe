@@ -4,14 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Conversation extends Model
 {
     use HasFactory;
 
-    public $timestamps = false; // Using custom created_at/last_activity timestamps in schema, handled manually or with casts.
+    public $timestamps = false; // created_at et last_activity sont gérés manuellement (cf. casts).
 
     protected $fillable = [
         'type',
@@ -43,5 +43,47 @@ class Conversation extends Model
     public function messages(): HasMany
     {
         return $this->hasMany(Message::class);
+    }
+
+    public function lastMessage(): BelongsTo
+    {
+        return $this->belongsTo(Message::class, 'last_message_id');
+    }
+
+    /**
+     * Nombre de messages non lus pour un utilisateur donné.
+     */
+    public function unreadCountFor(User $user): int
+    {
+        return $this->messages()
+            ->where('sender_id', '!=', $user->id)
+            ->whereDoesntHave('reads', fn ($q) => $q->where('user_id', $user->id))
+            ->count();
+    }
+
+    /**
+     * Marque tous les messages de la conversation comme lus (upsert idempotent).
+     */
+    public function markReadBy(User $user): void
+    {
+        $messageIds = $this->messages()
+            ->where('sender_id', '!=', $user->id)
+            ->pluck('id');
+
+        if ($messageIds->isEmpty()) {
+            return;
+        }
+
+        $now = now();
+
+        MessageRead::upsert(
+            $messageIds->map(fn ($id) => [
+                'message_id' => $id,
+                'user_id' => $user->id,
+                'read_at' => $now,
+            ])->all(),
+            ['message_id', 'user_id'],
+            ['read_at'],
+        );
     }
 }

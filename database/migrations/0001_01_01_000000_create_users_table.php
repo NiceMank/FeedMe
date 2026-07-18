@@ -13,10 +13,24 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('username', 30)->unique();
+            $table->string('first_name');
+            $table->string('last_name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('avatar')->nullable();
+            $table->string('bio', 500)->nullable();
+            $table->date('birth_date')->nullable();
+            $table->string('location')->nullable();
+            $table->string('website')->nullable();
+            $table->string('phone', 30)->nullable();
+            $table->enum('privacy_level', ['public', 'friends', 'private'])->default('public');
+            $table->boolean('show_online')->default(true);
+            $table->boolean('allow_messages')->default(true);
+            $table->boolean('is_verified')->default(false);
+            $table->boolean('is_active')->default(true);
+            $table->timestamp('last_seen')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

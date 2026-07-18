@@ -1,0 +1,23 @@
+# Analyse statique — Larastan (PHPStan pour Laravel)
+# https://github.com/larastan/larastan
+#
+# Lancer :  vendor/bin/phpstan analyse
+#           (ou `composer analyse`)
+#
+# Le niveau 5 vérifie les types des arguments passés aux fonctions/méthodes.
+# Larastan comprend la « magie » Eloquent (propriétés, scopes, builders) ;
+# si un résidu de faux positifs apparaît après évolutions du code, générer
+# une baseline plutôt que de baisser le niveau :
+#   vendor/bin/phpstan analyse --generate-baseline
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+
+    paths:
+        - app
+
+    # Réduit les faux positifs sur les types inférés depuis les docblocks
+    # (courant avec les factories et les accesseurs Eloquent).
+    treatPhpDocTypesAsCertain: false

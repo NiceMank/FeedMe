@@ -34,6 +34,14 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Badge de notifications pour le layout (nom distinct de la prop
+            // de page « notifications » pour éviter toute collision).
+            'unread_notifications_count' => $request->user()
+                ? $request->user()->notifications()->where('is_read', false)->count()
+                : 0,
+            'flash' => [
+                'status' => $request->session()->get('status'),
+            ],
         ];
     }
 }

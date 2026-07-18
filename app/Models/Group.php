@@ -29,4 +29,17 @@ class Group extends Model
     {
         return $this->hasMany(GroupMember::class);
     }
+
+    /**
+     * Rôle d'un utilisateur dans le groupe (null s'il n'est pas membre).
+     */
+    public function roleOf(User $user): ?string
+    {
+        return $this->members()->where('user_id', $user->id)->value('role');
+    }
+
+    public function isMember(User $user): bool
+    {
+        return $this->members()->where('user_id', $user->id)->exists();
+    }
 }
