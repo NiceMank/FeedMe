@@ -67,7 +67,7 @@ export default function PostComposer({ onCreated }) {
                     <textarea
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
-                        placeholder="Qu'avez-vous cuisiné aujourd'hui, ou mangé de bon ? #hashtag"
+                        placeholder="Quoi de neuf aujourd'hui ? #hashtag"
                         rows={3}
                         maxLength={5000}
                         className="min-w-0 flex-1 resize-none rounded-lg border-gray-300 text-[15px] focus:border-orange-500 focus:ring-orange-500"

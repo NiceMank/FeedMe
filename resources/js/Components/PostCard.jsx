@@ -140,7 +140,7 @@ export default function PostCard({ post, expandComments = false, onDeleted }) {
                     <Link href={`/posts/${post.id}`}>
                         <img
                             src={images[imageIndex]?.url}
-                            alt={images[imageIndex]?.alt_text ?? 'Photo du plat'}
+                            alt={images[imageIndex]?.alt_text ?? 'Photo de la publication'}
                             className="aspect-square w-full object-cover sm:aspect-[4/3]"
                             loading="lazy"
                         />

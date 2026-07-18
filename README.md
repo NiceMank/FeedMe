@@ -1,8 +1,8 @@
-# FeedMe 🍜
+# FeedMe
 
 [![CI](https://github.com/NiceMank/FeedMe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NiceMank/FeedMe/actions/workflows/ci.yml)
 
-Réseau social de partage culinaire : publiez vos plats, suivez des chefs,
+Réseau social généraliste, ouvert à tous : publiez, suivez vos amis,
 rejoignez des groupes, échangez en messages privés.
 
 ## Stack

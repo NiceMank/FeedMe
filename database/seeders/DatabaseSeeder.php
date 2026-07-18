@@ -20,14 +20,14 @@ class DatabaseSeeder extends Seeder
         $demo = User::factory()->create([
             'username' => 'demo',
             'first_name' => 'Demo',
-            'last_name' => 'Chef',
+            'last_name' => 'Utilisateur',
             'email' => 'demo@feedme.test',
-            'bio' => 'Compte de démonstration FeedMe 🍜',
+            'bio' => 'Compte de démonstration FeedMe 👋',
         ]);
 
         $users = User::factory(9)->create();
 
-        $hashtags = collect(['foodporn', 'recette', 'cuisine', 'dessert', 'healthy', 'streetfood'])
+        $hashtags = collect(['voyage', 'musique', 'sport', 'photo', 'cinema', 'tech'])
             ->map(fn (string $name) => Hashtag::create(['name' => $name]));
 
         Post::factory(40)

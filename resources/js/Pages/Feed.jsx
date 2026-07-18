@@ -45,7 +45,7 @@ export default function Feed({ posts }) {
                 {items.length === 0 && !loading && (
                     <EmptyState
                         title="Votre fil est vide"
-                        subtitle="Publiez votre premier plat ou découvrez d'autres gourmands pour garnir votre fil !"
+                        subtitle="Publiez votre premier message ou découvrez d'autres membres pour garnir votre fil !"
                     />
                 )}
 
@@ -63,7 +63,7 @@ export default function Feed({ posts }) {
 
                 {!nextCursor && items.length > 0 && (
                     <p className="py-6 text-center text-sm text-gray-400">
-                        — Vous êtes à jour 🍰 —
+                        — Vous êtes à jour ✨ —
                     </p>
                 )}
             </div>

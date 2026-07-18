@@ -166,7 +166,7 @@ export default function UpdateProfileInformation({
                         className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         value={data.bio}
                         onChange={(e) => setData('bio', e.target.value)}
-                        placeholder="Parlez-nous de votre cuisine…"
+                        placeholder="Parlez-nous de vous…"
                     />
 
                     <InputError className="mt-2" message={errors.bio} />

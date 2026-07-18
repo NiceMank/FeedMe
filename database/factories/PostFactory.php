@@ -18,22 +18,22 @@ class PostFactory extends Factory
      */
     public function definition(): array
     {
-        $dishes = [
-            'Tartiflette maison du dimanche',
-            'Ramen au bouillon miso, 6h de cuisson',
-            'Pizza napolitaine au feu de bois',
-            'Poulet yassa comme à Dakar',
-            'Bowl de légumes rôtis et houmous',
-            'Tarte tatin caramélisée au beurre salé',
-            'Pad thaï aux crevettes',
-            'Attiéké poisson braisé',
-            'Risotto aux champignons de saison',
-            'Brunch pancakes et fruits rouges',
+        $topics = [
+            'Coucher de soleil incroyable ce soir',
+            'Enfin fini ce livre, je le recommande',
+            'Première sortie running de la saison',
+            'Soirée jeux de société entre amis',
+            'Nouveau morceau en boucle depuis ce matin',
+            'Petit week-end à la campagne',
+            'Photo du jour au marché',
+            'Match de samedi, on y croit',
+            'Mon setup télétravail, enfin terminé',
+            'Balade en bord de mer au lever du jour',
         ];
 
         return [
             'user_id' => User::factory(),
-            'content' => fake()->randomElement($dishes).' — '.fake()->sentence(),
+            'content' => fake()->randomElement($topics).' — '.fake()->sentence(),
             'privacy' => fake()->randomElement(['public', 'public', 'public', 'friends']),
         ];
     }

@@ -57,7 +57,7 @@ export default function Index({ conversations }) {
                     <EmptyState
                         icon="💬"
                         title="Aucune conversation"
-                        subtitle="Écrivez à un gourmand pour démarrer une discussion !"
+                        subtitle="Écrivez à un membre pour démarrer une discussion !"
                     />
                 ) : (
                     <div className="divide-y divide-gray-100 rounded-lg bg-white shadow-sm">

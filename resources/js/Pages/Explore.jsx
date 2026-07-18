@@ -50,7 +50,7 @@ export default function Explore({ trending }) {
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Rechercher un gourmand (@pseudo, prénom, nom)…"
+                        placeholder="Rechercher un membre (@pseudo, prénom, nom)…"
                         className="w-full rounded-full border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500"
                     />
                 </div>

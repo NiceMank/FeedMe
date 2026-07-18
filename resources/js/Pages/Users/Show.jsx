@@ -190,7 +190,7 @@ export default function Show({
                         title="Aucune publication"
                         subtitle={
                             isOwnProfile
-                                ? 'Partagez votre premier plat depuis le fil !'
+                                ? 'Partagez votre première publication depuis le fil !'
                                 : `@${profileUser.username} n'a encore rien publié.`
                         }
                     />

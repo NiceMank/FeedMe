@@ -1,4 +1,4 @@
-export default function EmptyState({ icon = '🍽️', title, subtitle, children }) {
+export default function EmptyState({ icon = '📭', title, subtitle, children }) {
     return (
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
             <span className="text-5xl" aria-hidden="true">

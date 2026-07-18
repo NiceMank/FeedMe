@@ -33,17 +33,17 @@ export default function Welcome({ canLogin, canRegister }) {
             </header>
 
             <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-                <span className="text-7xl" aria-hidden="true">🍜</span>
+                <span className="text-7xl" aria-hidden="true">👋</span>
 
                 <h1 className="mt-6 max-w-2xl text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
-                    Partagez ce que vous{' '}
-                    <span className="text-orange-600">cuisinez</span>, découvrez
-                    ce que le monde <span className="text-orange-600">mange</span>
+                    Partagez ce qui vous{' '}
+                    <span className="text-orange-600">fait vibrer</span>, découvrez
+                    ce que le monde <span className="text-orange-600">raconte</span>
                 </h1>
 
                 <p className="mt-4 max-w-xl text-lg text-gray-600">
-                    Publiez vos plats, suivez des gourmands, rejoignez des
-                    groupes et échangez vos meilleures recettes en privé.
+                    Publiez vos moments, suivez vos amis, rejoignez des
+                    groupes et discutez en privé.
                 </p>
 
                 {canRegister && (
@@ -65,9 +65,9 @@ export default function Welcome({ canLogin, canRegister }) {
 
                 <div className="mt-14 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
                     {[
-                        { icon: '📸', title: 'Publiez', text: 'Photos, recettes et hashtags pour inspirer la communauté.' },
+                        { icon: '📸', title: 'Publiez', text: 'Photos, idées et hashtags pour vous exprimer librement.' },
                         { icon: '🤝', title: 'Connectez', text: 'Amis, groupes thématiques et fil personnalisé.' },
-                        { icon: '💬', title: 'Échangez', text: 'Messages privés pour partager vos secrets de cuisine.' },
+                        { icon: '💬', title: 'Échangez', text: 'Messages privés instantanés pour rester proche des vôtres.' },
                     ].map((feature) => (
                         <div key={feature.title} className="rounded-2xl bg-white p-6 shadow-sm">
                             <span className="text-3xl" aria-hidden="true">{feature.icon}</span>
@@ -79,7 +79,7 @@ export default function Welcome({ canLogin, canRegister }) {
             </main>
 
             <footer className="py-6 text-center text-sm text-gray-400">
-                FeedMe — le réseau des gourmands 🍰
+                FeedMe — le réseau social pour tous
             </footer>
         </div>
     );
